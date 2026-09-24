@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search for a GitHub user and browse their public repositories.">
+  <title>GitHub Repository Explorer</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="logo">
+        <img src="assets/favicon.svg" alt="" width="28" height="28">
+        <span>Repo Explorer</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#search" class="nav-link">Search</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Home -->
+    <section id="home" class="hero">
+      <div class="container">
+        <h1>GitHub Repository Explorer</h1>
+        <p class="hero-text">
+          Type a GitHub username to see their public repositories.
+          Filter them by language and sort by name or stars.
+        </p>
+        <a href="#search" class="btn btn-primary">Start searching</a>
+      </div>
+    </section>
+
+    <!-- Search -->
+    <section id="search" class="search-section">
+      <div class="container">
+        <h2>Search</h2>
+
+        <form id="search-form" class="search-form" novalidate>
+          <label for="username" class="form-label">GitHub username</label>
+          <div class="form-row">
+            <input
+              type="text"
+              id="username"
+              name="username"
+              class="form-input"
+              placeholder="e.g. torvalds"
+              required
+              maxlength="39"
+              pattern="[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}"
+              autocomplete="off"
+              aria-describedby="form-message"
+            >
+            <button type="submit" id="search-btn" class="btn btn-primary">Search</button>
+          </div>
+          <p id="form-message" class="form-message" role="alert"></p>
+        </form>
+
+        <!-- Status messages: loading / error / empty -->
+        <div id="status" class="status" aria-live="polite"></div>
+
+        <!-- User summary (filled by JS) -->
+        <div id="user-info" class="user-info" hidden></div>
+
+        <!-- Controls: filter + sort -->
+        <div id="controls" class="controls" hidden>
+          <div class="filter-group" role="group" aria-label="Filter by language">
+            <button type="button" class="filter-btn active" data-language="All">All</button>
+            <button type="button" class="filter-btn" data-language="JavaScript">JavaScript</button>
+            <button type="button" class="filter-btn" data-language="Python">Python</button>
+            <button type="button" class="filter-btn" data-language="Java">Java</button>
+            <button type="button" class="filter-btn" data-language="Other">Other</button>
+          </div>
+
+          <div class="sort-group">
+            <label for="sort-select">Sort by:</label>
+            <select id="sort-select" class="sort-select">
+              <option value="name-asc">Name (A–Z)</option>
+              <option value="name-desc">Name (Z–A)</option>
+              <option value="stars-desc">Stars (most first)</option>
+              <option value="stars-asc">Stars (fewest first)</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="result-count" class="result-count" hidden></p>
+
+        <!-- Repository cards are created by JavaScript -->
+        <div id="repo-grid" class="repository-grid"></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <h2>About</h2>
+        <p>
+          This app uses the public <a href="https://docs.github.com/en/rest" target="_blank" rel="noopener">GitHub REST API</a>
+          to load repositories with <code>fetch()</code> and <code>async/await</code>.
+          Cards are built dynamically from the JSON response. Your last search
+          is saved in <code>localStorage</code>, so it is ready when you come back.
+        </p>
+        <p class="muted">
+          Note: GitHub allows about 60 requests per hour without logging in.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>GitHub Repository Explorer · Practical Task 1 · Advanced Web Technologies</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
