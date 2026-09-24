@@ -1,3 +1,18 @@
+# Advanced Web Technologies — Practice 01
+
+- **Full name:** Anelya Dossan
+- **Group:** IT3-2301
+- **Practice number:** 01
+
+## How to run
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000 in your browser.
+
 # GitHub Repository Explorer
 
 Practical Task 1 — Advanced Web Technologies.
